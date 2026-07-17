@@ -1,0 +1,63 @@
+image_search_lsc_embedding
+==========================
+
+This project is released under the MIT License (see LICENSE).
+
+It incorporates and adapts code from several third-party open-source projects.
+Their original copyrights and licenses are retained and listed below. Where a
+source file carries its own license header, that header takes precedence for
+the file it appears in.
+
+Third-party license texts required for redistributed source are stored in
+THIRD_PARTY_LICENSES/. Runtime dependencies remain subject to the licenses
+distributed with their own releases.
+
+--------------------------------------------------------------------------------
+1. InsightFace (https://github.com/deepinsight/insightface) — MIT License
+
+   The following components are adapted from the InsightFace / ArcFace project:
+     - partial_fc_v2.py            (Partial FC v2 classification head)
+     - losses.py                   (CombinedMarginLoss: ArcFace/CosFace/SphereFace)
+     - lr_scheduler.py             (PolynomialLRWarmup)
+     - utils/utils_distributed_sampler.py, utils/utils_callbacks.py,
+       utils/utils_logging.py, utils/utils_config.py
+
+   The full MIT license text is in this repository's LICENSE file.
+
+--------------------------------------------------------------------------------
+2. BLIP (https://github.com/salesforce/BLIP) — BSD-3-Clause License
+   Copyright (c) 2022, salesforce.com, inc.
+
+   The following components under models/blip_models/ are derived from BLIP
+   and retain their original BSD-3-Clause headers:
+     - models/blip_models/med.py
+     - models/blip_models/vit.py
+     - models/blip_models/blip_pretrain_lsc_image_text.py (adapted)
+
+   Full license text: THIRD_PARTY_LICENSES/BLIP-BSD-3-Clause.txt
+
+--------------------------------------------------------------------------------
+3. ALBEF (https://github.com/salesforce/ALBEF) — BSD-3-Clause License
+   Copyright (c) 2021, salesforce.com, inc.
+
+   The ViT backbone in models/vit_albef.py follows the ALBEF implementation.
+   ALBEF is distributed under the BSD-3-Clause license:
+   https://github.com/salesforce/ALBEF/blob/main/LICENSE.txt
+   Full license text: THIRD_PARTY_LICENSES/ALBEF-BSD-3-Clause.txt
+
+--------------------------------------------------------------------------------
+4. PyTorch Image Models / timm (https://github.com/huggingface/pytorch-image-models)
+   — Apache License 2.0. Copyright Ross Wightman.
+
+   Portions of the Vision Transformer implementations (models/vit_albef.py,
+   models/blip_models/vit.py) are based on timm. timm is also used at runtime
+   to construct several backbones (Swin, ConvNeXtV2, DINOv2, ...).
+   Full license text: THIRD_PARTY_LICENSES/Apache-2.0.txt
+
+--------------------------------------------------------------------------------
+5. Hugging Face Transformers (https://github.com/huggingface/transformers)
+   — Apache License 2.0.
+
+   models/blip_models/med.py is based on the BERT implementation from the
+   Transformers library (v4.15.0).
+   Full license text: THIRD_PARTY_LICENSES/Apache-2.0.txt

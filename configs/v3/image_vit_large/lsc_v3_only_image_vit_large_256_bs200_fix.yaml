@@ -1,0 +1,39 @@
+margin_list: [1.0, 0.3, 0.2]
+interclass_filtering_threshold: 0
+sample_rate: 0.1
+
+model: vit_large_patch16_224_in21k
+embedding_size: 256
+fp16: True
+num_workers: 16
+
+weight_decay: 0.1
+batch_size: 200
+optimizer: "adamw"
+lr: 0.0005
+verbose: 2000
+dali: False
+seed: 888
+
+num_classes: 100000
+num_image: 1000000
+num_epoch: 20
+warmup_epoch: 0.01
+
+val_targets: []
+using_wandb: False
+save_all_states: True
+
+gradient_acc: 4
+clip_grad_norm: 5
+
+frequent: 10
+
+resume: False
+# resume_from: /path/to/trusted/checkpoint_directory
+
+train_file: "data/train_list.csv"
+output: ./experiments/train_lsc_v3
+dataset: lsc_v3_ori_img
+
+# pretrain: /path/to/pretrained/checkpoint

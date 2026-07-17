@@ -1,0 +1,20 @@
+# Offline retrieval evaluation "versions" describe the layout of the
+# query/doc/ground-truth files. All paths below are relative to the eval data
+# root passed as ``eval_data_root`` to ``eval.py``. Replace them with your own
+# local evaluation files.
+
+# v1: recall / average-precision style ground truth
+v1:
+  query_img_path: image_search_eval/v1/query
+  doc_img_path: image_search_eval/v1/doc
+  query_list: image_search_eval/v1/query.txt
+  doc_list: image_search_eval/v1/doc.txt
+  gt_list: image_search_eval/v1/gt.txt
+
+# v2: multi-level relevance ground truth (same-style / related / irrelevant)
+v2:
+  query_img_path: image_search_eval/v2/crop/query
+  doc_img_path: image_search_eval/v2/crop/doc
+  query_list: image_search_eval/v2/query.json
+  doc_list: image_search_eval/v2/doc.json
+  gt_list: image_search_eval/v2/gt.json

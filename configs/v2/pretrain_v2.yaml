@@ -1,0 +1,27 @@
+margin_list: [1.0, 0.3, 0.2]
+network: "vit_b_dp005_mask_005"
+resume: False
+output: None
+embedding_size: 512
+sample_rate: 0.1
+fp16: True
+weight_decay: 0.1
+batch_size: 320
+num_workers: 8
+optimizer: "adamw"
+lr: 0.001
+
+verbose: 2000
+dali: False
+
+rec: "/path/to/rec_dataset"
+
+num_classes: 100000
+num_image: 1000000
+num_epoch: 30
+train_file: 'data/train_list.csv'
+warmup_epoch: 0.1
+
+val_targets: []
+
+clip_grad_norm: 5

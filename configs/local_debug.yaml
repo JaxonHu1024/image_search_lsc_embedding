@@ -1,0 +1,41 @@
+# Minimal single-node debug config that runs on the synthetic dataset produced
+# by ``tools/make_dummy_data.py`` (defaults: 8 classes x 4 images).
+#
+#   python tools/make_dummy_data.py --out data
+#   torchrun --nproc_per_node=1 train.py local_debug
+margin_list: [1.0, 0.3, 0.2]
+interclass_filtering_threshold: 0
+sample_rate: 1.0
+
+model: vit_base_512
+embedding_size: 512
+fp16: False
+num_workers: 0
+
+weight_decay: 0.1
+batch_size: 4
+optimizer: "adamw"
+lr: 0.0001
+verbose: 2000
+dali: False
+seed: 888
+
+num_classes: 8
+num_image: 32
+num_epoch: 1
+warmup_epoch: 0.01
+
+val_targets: []
+using_wandb: False
+save_all_states: True
+
+gradient_acc: 1
+clip_grad_norm: 5
+
+frequent: 1
+
+resume: False
+train_file: data/train_list.csv
+image_root: data
+output: ./experiments/local_debug
+dataset: datawise
